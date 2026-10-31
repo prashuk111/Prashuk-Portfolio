@@ -377,7 +377,7 @@
 .node-year-tag {
   font-family: var(--font-mono, monospace);
   font-size: 10px;
-  color: #666666;
+  color: var(--text-dim, #9ca3af);
 }
 
 .node-category-label {
@@ -385,7 +385,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: #888888;
+  color: #9ca3af;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -883,7 +883,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 10px;
   letter-spacing: 1.2px;
-  color: #555555;
+  color: #9ca3af;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -902,7 +902,7 @@
   background: #141414;
   border: 1px solid #262626;
   border-radius: 6px;
-  color: #888888;
+  color: #9ca3af;
   padding: 6px 12px;
   font-family: var(--font-mono, monospace);
   font-size: 10px;
@@ -1036,7 +1036,7 @@
     font-family: var(--font-mono, monospace);
     font-size: 10px;
     font-weight: 600;
-    color: #888888;
+    color: #9ca3af;
     text-transform: uppercase;
   }
 
@@ -1067,6 +1067,30 @@
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
+  }
+
+  .mobile-mockup-placeholder {
+    padding: 24px 16px;
+    background: #141416;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 6px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    color: #9ca3af;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-mockup-placeholder:hover {
+    background: #191a1e;
+    color: #D8FF3E;
+  }
+
+  .mobile-mockup-placeholder .placeholder-arrow {
+    color: #D8FF3E;
+    font-size: 13px;
   }
 
   .mobile-card-desc {

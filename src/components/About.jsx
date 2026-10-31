@@ -273,10 +273,10 @@ export default function About() {
             ))}
           </div>
 
-          <h3 className="about-sub-headline">
+          <h2 className="about-sub-headline">
             Bridging clean software engineering with{' '}
             <span className="about-highlight">interactive digital craft.</span>
-          </h3>
+          </h2>
         </div>
 
         {/* Editorial Two-Column Narrative */}
@@ -351,7 +351,7 @@ export default function About() {
                   </div>
 
                   <div className="node-details">
-                    <h4 className="node-title">{item.title}</h4>
+                    <h3 className="node-title">{item.title}</h3>
                     <p className="node-desc">{item.desc}</p>
                   </div>
                 </div>

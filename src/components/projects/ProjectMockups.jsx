@@ -499,25 +499,21 @@ export function AutomatedImageDesignMockup({ offset }) {
           </motion.div>
 
           {/* Right: Visual Canvas Viewport */}
-          <motion.div data-layer="fg" className="image-canvas-viewport" style={{ x: fgX, y: fgY }}>
-            <div className="canvas-grid-overlay">
-              <div className="canvas-crosshair top-l">+</div>
-              <div className="canvas-crosshair top-r">+</div>
-              <div className="canvas-crosshair bot-l">+</div>
-              <div className="canvas-crosshair bot-r">+</div>
+          <motion.div data-layer="fg" className="image-canvas-viewport canvas-grid-overlay canvas-composition-preview" style={{ x: fgX, y: fgY }}>
+            <div className="canvas-crosshair top-l">+</div>
+            <div className="canvas-crosshair top-r">+</div>
+            <div className="canvas-crosshair bot-l">+</div>
+            <div className="canvas-crosshair bot-r">+</div>
 
-              <div className="canvas-composition-preview">
-                <motion.div data-layer="deco" className="comp-abstract-box" style={{ x: decoX, y: decoY }}>
-                  <div className="comp-circle"></div>
-                  <div className="comp-text-mock">
-                    <span className="comp-line l1"></span>
-                    <span className="comp-line l2"></span>
-                  </div>
-                </motion.div>
-                <div className="comp-status-stamp">
-                  <span>CURRENTLY IN DEVELOPMENT</span>
-                </div>
+            <motion.div data-layer="deco" className="comp-abstract-box" style={{ x: decoX, y: decoY }}>
+              <div className="comp-circle"></div>
+              <div className="comp-text-mock">
+                <span className="comp-line l1"></span>
+                <span className="comp-line l2"></span>
               </div>
+            </motion.div>
+            <div className="comp-status-stamp">
+              <span>CURRENTLY IN DEVELOPMENT</span>
             </div>
           </motion.div>
         </div>

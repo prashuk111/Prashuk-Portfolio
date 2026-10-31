@@ -122,43 +122,43 @@ export default function Hero() {
           })
         }
 
-        // Slow, majestic headline line entrances
+        // Smooth, responsive headline line entrances
         if (line1) {
-          entranceTl.fromTo(line1, { x: startX1, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 1.45, ease: 'back.out(0.4)' }, 0.15)
+          entranceTl.fromTo(line1, { x: startX1, opacity: 0, scale: 0.96 }, { x: 0, opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out' }, 0.05)
         }
         if (line2) {
-          entranceTl.fromTo(line2, { x: startX2, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 1.55, ease: 'back.out(0.4)' }, 0.25)
+          entranceTl.fromTo(line2, { x: startX2, opacity: 0, scale: 0.96 }, { x: 0, opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' }, 0.12)
         }
         if (line3) {
-          entranceTl.fromTo(line3, { x: startX3, opacity: 0, scale: 0.92 }, { x: 0, opacity: 1, scale: 1, duration: 1.65, ease: 'back.out(0.4)' }, 0.35)
+          entranceTl.fromTo(line3, { x: startX3, opacity: 0, scale: 0.95 }, { x: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' }, 0.18)
         }
 
-        // Eyebrow, Supporting, Description, CTAs, Spec Bar
+        // Eyebrow, Supporting, Description, CTAs, Spec Bar (render early to optimize LCP)
         if (eyebrowRef.current) {
-          entranceTl.fromTo(eyebrowRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' }, 1.1)
+          entranceTl.fromTo(eyebrowRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.08)
         }
         if (signalDotRef.current) {
-          entranceTl.fromTo(signalDotRef.current, { scale: 0.6 }, { scale: 1.3, duration: 0.4, yoyo: true, repeat: 1, ease: 'power2.out' }, 1.3)
+          entranceTl.fromTo(signalDotRef.current, { scale: 0.8 }, { scale: 1.2, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.2)
         }
         if (supportingRef.current) {
-          entranceTl.fromTo(supportingRef.current, { opacity: 0, y: 16, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'power2.out' }, 1.25)
+          entranceTl.fromTo(supportingRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2)
         }
         if (descRef.current) {
-          entranceTl.fromTo(descRef.current, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.95, ease: 'power2.out' }, 1.4)
+          entranceTl.fromTo(descRef.current, { opacity: 0.3, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 0.22)
         }
         if (ctaGroupRef.current) {
-          entranceTl.fromTo(ctaGroupRef.current, { opacity: 0, y: 20, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'back.out(1.15)' }, 1.55)
+          entranceTl.fromTo(ctaGroupRef.current, { opacity: 0, y: 14, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'back.out(1.2)' }, 0.3)
         }
         if (specBarRef.current) {
-          entranceTl.fromTo(specBarRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 1.7)
+          entranceTl.fromTo(specBarRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 0.35)
         }
 
         entranceTl.eventCallback('onComplete', () => {
           isInteractive = true
         })
 
-        // Allow interaction after 0.8s even if CTA is still smoothly fading in
-        gsap.delayedCall(0.8, () => {
+        // Allow interaction quickly
+        gsap.delayedCall(0.4, () => {
           isInteractive = true
         })
       }
@@ -319,13 +319,15 @@ export default function Hero() {
         resetAllHeadlines()
       }
 
-      sectionEl.addEventListener('pointermove', handleSectionMove)
-      sectionEl.addEventListener('pointerenter', handleSectionEnter)
-      sectionEl.addEventListener('pointerleave', handleSectionLeave)
+      sectionEl.addEventListener('pointermove', handleSectionMove, { passive: true })
+      sectionEl.addEventListener('pointerenter', handleSectionEnter, { passive: true })
+      sectionEl.addEventListener('pointerleave', handleSectionLeave, { passive: true })
 
       // Per-line universal listeners: supports mouse hover, trackpad, pointer, AND touch tap
       const lineCleanups = lineElements.map((lineEl, index) => {
         if (!lineEl) return () => { }
+
+        let cachedRect = null
 
         // 1. Mouse/Fine Pointer Move (Parallax + Hover Trigger)
         const handleLineMove = (e) => {
@@ -333,11 +335,11 @@ export default function Hero() {
           if (!isInteractive) return
           if (activeIndex !== index) activateLine(index)
 
-          const rect = lineEl.getBoundingClientRect()
-          const centerX = rect.left + rect.width / 2
-          const centerY = rect.top + rect.height / 2
-          const relX = (e.clientX - centerX) / (rect.width / 2)
-          const relY = (e.clientY - centerY) / (rect.height / 2)
+          if (!cachedRect) cachedRect = lineEl.getBoundingClientRect()
+          const centerX = cachedRect.left + cachedRect.width / 2
+          const centerY = cachedRect.top + cachedRect.height / 2
+          const relX = (e.clientX - centerX) / (cachedRect.width / 2)
+          const relY = (e.clientY - centerY) / (cachedRect.height / 2)
           const clampedX = Math.max(-1, Math.min(1, relX))
           const clampedY = Math.max(-1, Math.min(1, relY))
           quickLineX[index](clampedX * maxMoveX)
@@ -347,11 +349,13 @@ export default function Hero() {
         // 2. Mouse/Pointer Enter
         const handleLineEnter = (e) => {
           if (e.pointerType === 'touch') return
+          cachedRect = lineEl.getBoundingClientRect()
           activateLine(index)
         }
 
         // 3. Mouse/Pointer Leave
         const handleLineLeave = (e) => {
+          cachedRect = null
           if (e.pointerType === 'touch') return
           quickLineX[index](0)
           quickLineY[index](0)
@@ -372,9 +376,9 @@ export default function Hero() {
           }
         }
 
-        lineEl.addEventListener('pointermove', handleLineMove)
-        lineEl.addEventListener('pointerenter', handleLineEnter)
-        lineEl.addEventListener('pointerleave', handleLineLeave)
+        lineEl.addEventListener('pointermove', handleLineMove, { passive: true })
+        lineEl.addEventListener('pointerenter', handleLineEnter, { passive: true })
+        lineEl.addEventListener('pointerleave', handleLineLeave, { passive: true })
         lineEl.addEventListener('click', handleLineClick)
 
         return () => {

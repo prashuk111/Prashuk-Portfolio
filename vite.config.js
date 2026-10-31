@@ -53,17 +53,35 @@ export default defineConfig({
   ],
   build: {
     cssCodeSplit: true,
+    modulePreload: {
+      resolveDependencies(url, deps, context) {
+        // Exclude deferred heavy motion chunks from initial HTML modulepreloads
+        if (context.hostType === 'html') {
+          return deps.filter((dep) => !dep.includes('vendor-motion') && !dep.includes('WorkWorld'))
+        }
+        return deps
+      },
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
+            if (
+              id.includes('/node_modules/react/') ||
+              id.includes('/node_modules/react-dom/') ||
+              id.includes('/node_modules/scheduler/')
+            ) {
               return 'vendor-react'
             }
-            if (id.includes('gsap')) {
+            if (id.includes('/node_modules/gsap/')) {
               return 'vendor-gsap'
             }
-            if (id.includes('motion')) {
+            if (
+              id.includes('/node_modules/motion/') ||
+              id.includes('/node_modules/motion-dom/') ||
+              id.includes('/node_modules/motion-utils/') ||
+              id.includes('/node_modules/framer-motion/')
+            ) {
               return 'vendor-motion'
             }
             return 'vendor-core'

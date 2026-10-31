@@ -284,6 +284,21 @@ export default function WorkWorld() {
   const dragStartRef = useRef({ x: 0, y: 0, initialPanX: 0, initialPanY: 0 })
   const hasMovedRef = useRef(false)
   const isPointerDownRef = useRef(false)
+  const viewportRectRef = useRef(null)
+
+  // Screen size detection to avoid rendering duplicate desktop/mobile trees
+  const [isMobileScreen, setIsMobileScreen] = useState(() => {
+    return typeof window !== 'undefined' ? window.innerWidth < 900 : false
+  })
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileScreen(window.innerWidth < 900)
+      viewportRectRef.current = null
+    }
+    window.addEventListener('resize', handleResize, { passive: true })
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // ==========================================
   // GSAP SCROLL ENTRANCE & CLEANUP
@@ -342,7 +357,7 @@ export default function WorkWorld() {
         if (paths.length > 0) {
           paths.forEach((path) => {
             try {
-              const length = path.getTotalLength() || 600
+              const length = 680
               gsap.set(path, { strokeDasharray: length, strokeDashoffset: length })
               tl.to(
                 path,
@@ -538,7 +553,10 @@ export default function WorkWorld() {
     } else {
       // 2.5D Pointer Parallax (when resting)
       if (!viewportRef.current) return
-      const rect = viewportRef.current.getBoundingClientRect()
+      if (!viewportRectRef.current) {
+        viewportRectRef.current = viewportRef.current.getBoundingClientRect()
+      }
+      const rect = viewportRectRef.current
       const nx = (e.clientX - rect.left) / rect.width - 0.5
       const ny = (e.clientY - rect.top) / rect.height - 0.5
 
@@ -1033,67 +1051,75 @@ export default function WorkWorld() {
         {/* ==========================================================================
             MOBILE ADAPTATION FLOW (Screens < 900px)
             ========================================================================== */}
-        <div className="mobile-work-world">
-          <div ref={mobileCoreRef} className="mobile-core-card">
-            <span className="eyebrow-accent-dot"></span>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: '13px' }}>{CORE_NODE.name}</div>
-              <div style={{ fontSize: '10px', color: '#777777', fontFamily: 'monospace' }}>
-                {CORE_NODE.role} // 0{projectsData.length} PROJECTS
+        {isMobileScreen && (
+          <div className="mobile-work-world">
+            <div ref={mobileCoreRef} className="mobile-core-card">
+              <span className="eyebrow-accent-dot"></span>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '13px' }}>{CORE_NODE.name}</div>
+                <div style={{ fontSize: '10px', color: '#9ca3af', fontFamily: 'monospace' }}>
+                  {CORE_NODE.role} // 0{projectsData.length} PROJECTS
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="mobile-projects-container">
-            {projectsData.map((project, idx) => (
-              <div key={project.id} className="mobile-project-step">
-                {/* Connecting spine between core/nodes */}
-                <div
-                  ref={(el) => (mobileSpineRefs.current[idx] = el)}
-                  className="mobile-connector-spine"
-                >
-                  <div className="mobile-spine-dot" />
-                </div>
-
-                <article
-                  ref={(el) => (mobileCardRefs.current[idx] = el)}
-                  className={`mobile-world-card ${mobileFocusedId === project.id ? 'is-focused' : ''}`}
-                  onClick={() => setMobileFocusedId(project.id)}
-                >
-                  <div className="mobile-card-header">
-                    <span className="mobile-card-num">{project.number}</span>
-                    <span className="mobile-card-category">{project.category}</span>
-                  </div>
-
-                  <div className="mobile-meta-bar">
-                    {project.role && (
-                      <span className="mobile-meta-item">
-                        <strong>ROLE:</strong> {project.role}
-                      </span>
-                    )}
-                    {project.status && (
-                      <span className="mobile-meta-item highlight">
-                        <strong>STATUS:</strong> {project.status}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3
-                    className="mobile-card-title"
-                    onClick={() => setCaseStudyModalProject(project)}
-                  >
-                    <span>{project.title}</span>
-                    <span style={{ color: '#D8FF3E' }}>↗</span>
-                  </h3>
-
+            <div className="mobile-projects-container">
+              {projectsData.map((project, idx) => (
+                <div key={project.id} className="mobile-project-step">
+                  {/* Connecting spine between core/nodes */}
                   <div
-                    className="mobile-card-preview"
-                    onClick={() => setCaseStudyModalProject(project)}
+                    ref={(el) => (mobileSpineRefs.current[idx] = el)}
+                    className="mobile-connector-spine"
                   >
-                    {project.mockup}
+                    <div className="mobile-spine-dot" />
                   </div>
 
-                  <p className="mobile-card-desc">{project.description}</p>
+                  <article
+                    ref={(el) => (mobileCardRefs.current[idx] = el)}
+                    className={`mobile-world-card ${mobileFocusedId === project.id ? 'is-focused' : ''}`}
+                    onClick={() => setMobileFocusedId(project.id)}
+                  >
+                    <div className="mobile-card-header">
+                      <span className="mobile-card-num">{project.number}</span>
+                      <span className="mobile-card-category">{project.category}</span>
+                    </div>
+
+                    <div className="mobile-meta-bar">
+                      {project.role && (
+                        <span className="mobile-meta-item">
+                          <strong>ROLE:</strong> {project.role}
+                        </span>
+                      )}
+                      {project.status && (
+                        <span className="mobile-meta-item highlight">
+                          <strong>STATUS:</strong> {project.status}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3
+                      className="mobile-card-title"
+                      onClick={() => setCaseStudyModalProject(project)}
+                    >
+                      <span>{project.title}</span>
+                      <span style={{ color: '#D8FF3E' }}>↗</span>
+                    </h3>
+
+                    <div
+                      className="mobile-card-preview"
+                      onClick={() => setCaseStudyModalProject(project)}
+                    >
+                      {mobileFocusedId === project.id ? (
+                        project.mockup
+                      ) : (
+                        <div className="mobile-mockup-placeholder">
+                          <span className="placeholder-tag">TAP TO PREVIEW INTERACTIVE STAGE</span>
+                          <span className="placeholder-arrow">↗</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="mobile-card-desc">{project.description}</p>
 
                   <div className="mobile-card-tech">
                     {project.tech.map((t) => (
@@ -1118,7 +1144,8 @@ export default function WorkWorld() {
             ))}
           </div>
         </div>
-      </div>
+      )}
+    </div>
 
       {/* Case Study Modal Specification View */}
       <ProjectCaseStudyModal

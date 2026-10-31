@@ -1,15 +1,26 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
-import WorkWorld from './components/WorkWorld'
-import Capabilities from './components/Capabilities'
-import Architecture from './components/Architecture'
-import Process from './components/Process'
-import Contact from './components/Contact'
-import NotFound from './components/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
 import './App.css'
+
+// Lazy load below-the-fold sections to free up main thread and eliminate unused initial JS
+const WorkWorld = lazy(() => import('./components/WorkWorld'))
+const Capabilities = lazy(() => import('./components/Capabilities'))
+const Architecture = lazy(() => import('./components/Architecture'))
+const Process = lazy(() => import('./components/Process'))
+const Contact = lazy(() => import('./components/Contact'))
+const NotFound = lazy(() => import('./components/NotFound'))
+
+// Prefetch below-the-fold bundles during idle time so there is zero scroll delay
+const prefetchDeferredSections = () => {
+  import('./components/WorkWorld')
+  import('./components/Capabilities')
+  import('./components/Architecture')
+  import('./components/Process')
+  import('./components/Contact')
+}
 
 function App() {
   const [isNotFound, setIsNotFound] = useState(false)
@@ -21,6 +32,15 @@ function App() {
       localStorage.removeItem('portfolio-theme')
     } catch {
       // ignore
+    }
+
+    // Prefetch below-the-fold bundles during browser idle time so there is zero delay when scrolling
+    if (typeof window !== 'undefined') {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(prefetchDeferredSections, { timeout: 1500 })
+      } else {
+        setTimeout(prefetchDeferredSections, 300)
+      }
     }
   }, [])
 
@@ -49,22 +69,24 @@ function App() {
   return (
     <ErrorBoundary>
       <div className="portfolio-app" data-theme="dark">
-        {isNotFound ? (
-          <NotFound onGoHome={handleGoHome} />
-        ) : (
-          <>
-            <Navbar />
-            <main>
-              <Hero />
-              <About />
-              <WorkWorld />
-              <Capabilities />
-              <Architecture />
-              <Process />
-              <Contact />
-            </main>
-          </>
-        )}
+        <Suspense fallback={<div className="section-loading-skeleton" aria-hidden="true" style={{ minHeight: '60vh' }} />}>
+          {isNotFound ? (
+            <NotFound onGoHome={handleGoHome} />
+          ) : (
+            <>
+              <Navbar />
+              <main>
+                <Hero />
+                <About />
+                <WorkWorld />
+                <Capabilities />
+                <Architecture />
+                <Process />
+                <Contact />
+              </main>
+            </>
+          )}
+        </Suspense>
       </div>
     </ErrorBoundary>
   )
