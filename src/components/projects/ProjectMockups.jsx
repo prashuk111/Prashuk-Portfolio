@@ -717,3 +717,182 @@ export function VibeForgeAIMockup({ offset }) {
     </div>
   )
 }
+
+export function LeaveSyncMockup({ offset }) {
+  const fallbackX = useMotionValue(0)
+  const fallbackY = useMotionValue(0)
+  const srcX = offset?.x ?? fallbackX
+  const srcY = offset?.y ?? fallbackY
+
+  const bgX = useTransform(srcX, (v) => v * LAYER_DEPTH.BG)
+  const bgY = useTransform(srcY, (v) => v * LAYER_DEPTH.BG)
+  const decoX = useTransform(srcX, (v) => v * LAYER_DEPTH.DECORATIVE)
+  const decoY = useTransform(srcY, (v) => v * LAYER_DEPTH.DECORATIVE)
+  const baseX = useTransform(srcX, (v) => v * LAYER_DEPTH.BASE)
+  const baseY = useTransform(srcY, (v) => v * LAYER_DEPTH.BASE)
+  const fgX = useTransform(srcX, (v) => v * LAYER_DEPTH.ACCENT)
+  const fgY = useTransform(srcY, (v) => v * LAYER_DEPTH.ACCENT)
+
+  return (
+    <div className="project-canvas mockup-leavesync">
+      {/* Top Chrome Bar */}
+      <div className="project-chrome chrome-leavesync">
+        <div className="chrome-left">
+          <div className="chrome-dots">
+            <span className="dot dot-emerald"></span>
+            <span className="dot dot-emerald"></span>
+            <span className="dot dot-emerald"></span>
+          </div>
+          <span className="chrome-url url-emerald">leavesync.app/workspace // SMART LEAVE MANAGEMENT</span>
+        </div>
+        <div className="chrome-badges">
+          <span className="status-emerald-dot"></span>
+          <span className="chrome-status-emerald">SPRING BOOT + POSTGRES ACTIVE</span>
+        </div>
+      </div>
+
+      {/* Enterprise HR Leave Management Stage */}
+      <div className="leavesync-stage">
+        <motion.div data-layer="bg" className="leavesync-ambient-glow" style={{ x: bgX, y: bgY }}></motion.div>
+
+        {/* App Top Navigation */}
+        <motion.div data-layer="base" className="leavesync-nav-bar" style={{ x: baseX, y: baseY }}>
+          <div className="leavesync-brand">
+            <span className="ls-logo-mark">◈</span>
+            <span className="ls-brand-name">LEAVE<span className="ls-brand-accent">SYNC</span></span>
+            <span className="ls-tag-pill">HR SAAS</span>
+          </div>
+
+          <div className="leavesync-role-switch">
+            <span className="ls-role-pill active">EMPLOYEE VIEW</span>
+            <span className="ls-role-pill">ADMIN CONSOLE</span>
+          </div>
+
+          <div className="leavesync-policy-badge">
+            <span>21-DAY ANNUAL PAID POLICY · AUTO RESET</span>
+          </div>
+        </motion.div>
+
+        {/* Main 2-Column Workspace */}
+        <div className="leavesync-grid">
+          {/* Left Column: Leave Balances & Intelligent Duration Calculator */}
+          <motion.div data-layer="base" className="leavesync-balance-panel" style={{ x: baseX, y: baseY }}>
+            <div className="ls-panel-header">
+              <span className="ls-header-title">CENTRALIZED LEAVE BALANCES</span>
+              <span className="ls-header-cycle">CY 2026</span>
+            </div>
+
+            <div className="ls-metrics-grid">
+              <div className="ls-metric-box">
+                <span className="ls-m-label">ALLOCATED</span>
+                <span className="ls-m-value">21d</span>
+              </div>
+              <div className="ls-metric-box">
+                <span className="ls-m-label">USED</span>
+                <span className="ls-m-value">06d</span>
+              </div>
+              <div className="ls-metric-box highlight">
+                <span className="ls-m-label">REMAINING</span>
+                <span className="ls-m-value">15d</span>
+              </div>
+              <div className="ls-metric-box">
+                <span className="ls-m-label">UNPAID</span>
+                <span className="ls-m-value">00d</span>
+              </div>
+            </div>
+
+            {/* Smart Duration Engine */}
+            <motion.div data-layer="fg" className="ls-duration-card" style={{ x: fgX, y: fgY }}>
+              <div className="ls-duration-top">
+                <span className="ls-dur-tag">INTELLIGENT DURATION ENGINE</span>
+                <span className="ls-dur-result">4 NET LEAVE DAYS</span>
+              </div>
+              <div className="ls-dur-breakdown">
+                <span>Range: Nov 18 – Nov 24 (7 Calendar Days)</span>
+                <span className="ls-dur-excl">✓ Excluded: 2 Weekend Days · 1 Company Holiday</span>
+              </div>
+            </motion.div>
+
+            <button type="button" className="ls-btn-apply">
+              <span>SUBMIT LEAVE APPLICATION</span>
+              <span>↗</span>
+            </button>
+          </motion.div>
+
+          {/* Right Column: Approval Workflows & Company Holidays */}
+          <div className="leavesync-workflow-col">
+            <motion.div data-layer="deco" className="ls-workflow-card" style={{ x: decoX, y: decoY }}>
+              <div className="ls-panel-header">
+                <span className="ls-header-title">AUTOMATED APPROVAL WORKFLOWS</span>
+                <span className="ls-header-cycle">REST API SYNC</span>
+              </div>
+
+              <div className="ls-requests-list">
+                <div className="ls-request-row">
+                  <div className="ls-req-info">
+                    <span className="ls-req-title">Aarav Mehta · Annual Paid Leave</span>
+                    <span className="ls-req-meta">Dec 02 – Dec 05 · 4 Working Days</span>
+                  </div>
+                  <div className="ls-req-actions">
+                    <span className="ls-status-pill pending">PENDING</span>
+                    <span className="ls-mini-act approve">✓</span>
+                    <span className="ls-mini-act reject">✕</span>
+                  </div>
+                </div>
+
+                <div className="ls-request-row">
+                  <div className="ls-req-info">
+                    <span className="ls-req-title">Priya Nair · Planned Time Off</span>
+                    <span className="ls-req-meta">Nov 11 – Nov 12 · 2 Working Days</span>
+                  </div>
+                  <div className="ls-req-actions">
+                    <span className="ls-status-pill approved">APPROVED</span>
+                  </div>
+                </div>
+
+                <div className="ls-request-row">
+                  <div className="ls-req-info">
+                    <span className="ls-req-title">Rohan Kulkarni · Sick Leave</span>
+                    <span className="ls-req-meta">Oct 24 · 1 Working Day</span>
+                  </div>
+                  <div className="ls-req-actions">
+                    <span className="ls-status-pill approved">APPROVED</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Holiday Management Strip */}
+            <motion.div data-layer="fg" className="ls-holiday-card" style={{ x: fgX, y: fgY }}>
+              <div className="ls-holiday-header">
+                <span className="ls-holiday-title">COMPANY HOLIDAY CALENDAR</span>
+                <span className="ls-holiday-sub">ADMIN CONTROLLED</span>
+              </div>
+              <div className="ls-holiday-chips">
+                <span className="ls-h-chip">Nov 20 · Founders Day</span>
+                <span className="ls-h-chip">Dec 25 · Christmas</span>
+                <span className="ls-h-chip">Jan 01 · Cycle Reset</span>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Footer Specification Strip */}
+        <motion.div className="leavesync-spec-footer" style={{ x: bgX, y: bgY }}>
+          <div className="spec-item">
+            <span className="spec-k">FRONTEND STACK</span>
+            <span className="spec-v">React · TypeScript · Role Dashboards</span>
+          </div>
+          <div className="spec-item">
+            <span className="spec-k">BACKEND &amp; API</span>
+            <span className="spec-v">Java · Spring Boot · REST APIs</span>
+          </div>
+          <div className="spec-item">
+            <span className="spec-k">DATA &amp; POLICY</span>
+            <span className="spec-v">PostgreSQL · 21-Day Calendar Reset</span>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  )
+}

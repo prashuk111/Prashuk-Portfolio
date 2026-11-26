@@ -7,6 +7,7 @@ import {
   VibeForgeAIMockup,
   EmailAssistantMockup,
   AutomatedImageDesignMockup,
+  LeaveSyncMockup,
 } from './projects/ProjectMockups'
 import ProjectCaseStudyModal from './projects/ProjectCaseStudyModal'
 import './WorkWorld.css'
@@ -243,6 +244,66 @@ const projectsData = [
       ],
     },
   },
+  {
+    id: 'leavesync',
+    number: '06',
+    year: '2026',
+    title: 'LEAVESYNC',
+    category: 'Full-Stack Development · Enterprise SaaS · HR Management',
+    classification: 'FULL-STACK SAAS PLATFORM',
+    tech: ['React', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'REST APIs'],
+    description:
+      'A full-stack employee leave management platform designed to transform how organizations manage employee time-off—bringing leave applications, automated balance calculations, holiday management, and administrative workflows into one centralized experience.',
+    statement:
+      'Smart Leave Management. Simplified. Eliminating fragmented spreadsheets with role-based dashboards, REST APIs, and policy-driven automation.',
+    role: 'Full-Stack Architect & Developer (React, TypeScript & Spring Boot)',
+    status: 'Completed & Production-Ready',
+    actionLabel: 'EXPLORE CASE STUDY',
+    coords: { x: 700, y: 710 },
+    mockup: <LeaveSyncMockup />,
+    caseStudy: {
+      project:
+        'LeaveSync is a full-stack employee leave management platform designed to transform how organizations manage employee time-off. Built to replace fragmented spreadsheets and manual approval processes, it brings leave applications, automated balance calculations, holiday management, and administrative workflows into one centralized experience. The vision is to make employee leave management simpler, smarter, and more transparent by eliminating manual tracking.',
+      experience:
+        'Combining an intuitive React and TypeScript interface with a Java Spring Boot backend, LeaveSync delivers structured leave management through role-based dashboards, REST APIs, and automated business logic—creating dedicated experiences for both administrators and employees.',
+      experienceHighlights: [
+        {
+          title: 'Intelligent Leave Tracking',
+          desc: 'Automatically calculates leave duration while excluding weekends and company holidays.',
+        },
+        {
+          title: 'Automated Approval Workflows',
+          desc: 'Streamlines leave applications, approvals, rejections, and cancellations.',
+        },
+        {
+          title: 'Centralized Leave Balances',
+          desc: 'Tracks annual paid leave allocations, usage, remaining balances, and unpaid leave.',
+        },
+        {
+          title: 'Role-Based Dashboards',
+          desc: 'Provides dedicated experiences for administrators and employees.',
+        },
+        {
+          title: 'Policy-Driven Logic',
+          desc: 'Implements a 21-day annual paid leave policy with calendar-year resets.',
+        },
+        {
+          title: 'Administrative Control',
+          desc: 'Enables centralized employee leave monitoring and company holiday management.',
+        },
+      ],
+      interaction:
+        'Employees submit leave requests with instant duration previews that exclude weekends and holidays, while administrators monitor organization-wide balances, approve or reject requests, and configure company holiday calendars in real time—reducing manual administrative effort and improving tracking accuracy.',
+      build:
+        'Designed and developed the complete full-stack application—implementing the React and TypeScript frontend experience, Java Spring Boot backend architecture, policy-driven leave management business logic, PostgreSQL data layer, REST API workflows, and administrative functionality.',
+      stackBreakdown: [
+        { layer: 'FRONTEND', value: 'React + TypeScript' },
+        { layer: 'BACKEND API', value: 'Java + Spring Boot REST APIs' },
+        { layer: 'DATABASE', value: 'PostgreSQL Persistence' },
+        { layer: 'POLICY LOGIC', value: '21-Day Annual Reset Engine' },
+      ],
+    },
+  },
 ]
 
 // SVG Connection Paths in the Spatial World
@@ -258,6 +319,11 @@ const CONNECTION_PATHS = [
   { id: 'nascon-image', from: 'nascon', to: 'automated-image', d: 'M 1140 350 C 1130 470, 1090 570, 1020 680' },
   { id: 'email-image', from: 'email-assistant', to: 'automated-image', d: 'M 380 680 C 540 730, 860 730, 1020 680' },
   { id: 'raas-nascon', from: 'raasraatri', to: 'nascon', d: 'M 260 350 C 540 260, 860 260, 1140 350' },
+  { id: 'vibeforge-leavesync', from: 'vibeforge', to: 'leavesync', d: 'M 700 440 L 700 710' },
+  { id: 'email-leavesync', from: 'email-assistant', to: 'leavesync', d: 'M 380 680 C 490 710, 590 715, 700 710' },
+  { id: 'leavesync-image', from: 'leavesync', to: 'automated-image', d: 'M 700 710 C 810 715, 910 710, 1020 680' },
+  { id: 'raas-leavesync', from: 'raasraatri', to: 'leavesync', d: 'M 260 350 C 360 520, 520 640, 700 710' },
+  { id: 'nascon-leavesync', from: 'nascon', to: 'leavesync', d: 'M 1140 350 C 1040 520, 880 640, 700 710' },
 ]
 
 export default function WorkWorld() {
@@ -762,7 +828,7 @@ export default function WorkWorld() {
             <span className="eyebrow-accent-dot"></span>
             <span>SELECTED WORK</span>
             <span className="eyebrow-sep">/</span>
-            <span className="eyebrow-count">05 PROJECTS</span>
+            <span className="eyebrow-count">06 PROJECTS</span>
           </div>
 
           <div className="work-world-title-row">
@@ -847,7 +913,7 @@ export default function WorkWorld() {
                 </div>
               </div>
 
-              {/* 5 Asymmetrical Project Nodes */}
+              {/* 6 Asymmetrical Project Nodes */}
               {projectsData.map((project) => {
                 const isHovered = hoveredProject === project.id
                 const isDimmed = hoveredProject && !isHovered
@@ -940,6 +1006,18 @@ export default function WorkWorld() {
                           </div>
                         </div>
                       )}
+                      {project.id === 'leavesync' && (
+                        <div className="mini-leavesync-preview">
+                          <div className="mini-pipeline-step">
+                            <span className="step-dot" style={{ background: '#10b981' }}></span>
+                            <span>21-DAY POLICY ENGINE</span>
+                          </div>
+                          <div className="mini-pipeline-step">
+                            <span className="step-dot" style={{ background: '#D8FF3E' }}></span>
+                            <span>REACT TS + SPRING BOOT</span>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Tech Pills */}
@@ -963,7 +1041,7 @@ export default function WorkWorld() {
           <div className="world-viewport-controls">
             <div className="controls-status-strip">
               <span className="online-dot"></span>
-              <span>LIVE SPATIAL GRAPH // 5 NODES ACTIVE</span>
+              <span>LIVE SPATIAL GRAPH // 6 NODES ACTIVE</span>
             </div>
 
             <button type="button" className="world-reset-btn" onClick={resetWorld}>

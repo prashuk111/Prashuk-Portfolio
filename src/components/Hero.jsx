@@ -3,7 +3,7 @@ import gsap from 'gsap'
 
 const LINE1_ITEMS = ['JAVA', 'SPRING BOOT', 'REACT', 'BACKEND', 'APIs']
 const LINE2_ITEMS = ['WEBSITES', 'WEB APPS', 'E-COMMERCE', 'AI']
-const LINE3_ITEMS = ['RAASRAATRI', 'NASCON', 'VIBEFORGE-AI', 'EMAIL ASSISTANT']
+const LINE3_ITEMS = ['RAASRAATRI', 'NASCON', 'VIBEFORGE-AI', 'EMAIL ASSISTANT', 'LEAVESYNC']
 
 // Safe utility to query elements inside a container and return an array
 const getElements = (parent, selector) => {
